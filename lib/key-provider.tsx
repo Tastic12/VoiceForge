@@ -41,7 +41,7 @@ export function KeyProvider({ children }: { children: React.ReactNode }) {
     localStorage.removeItem(STORAGE_KEY);
   };
 
-  const getAuthHeaders = () => {
+  const getAuthHeaders = (): Record<string, string> => {
     if (!apiKey) return {};
     return { 'x-elevenlabs-key': apiKey };
   };

@@ -1,0 +1,24 @@
+# VoiceForge Project Rules
+
+## Security
+- Never log API keys in the console or server logs
+- Always validate API key presence before making requests
+- Keep all API communication proxied through Next.js route handlers
+
+## Code Style
+- Use TypeScript strict mode
+- Prefer functional components with hooks
+- Use shadcn/ui components for consistent UI
+- Follow the existing file structure
+
+## API Integration
+- All ElevenLabs API calls must go through /app/api/* routes
+- Use the x-elevenlabs-key header to pass keys from client to server
+- Handle all error cases with user-friendly messages
+
+## State Management
+- Use React hooks for local state
+- Use SWR for data fetching and caching
+- Use KeyProvider context for API key management
+- Never persist user content server-side
+

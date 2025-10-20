@@ -20,25 +20,31 @@ export function KeyProvider({ children }: { children: React.ReactNode }) {
 
   // Load key from localStorage on mount
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      setApiKeyState(stored);
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        setApiKeyState(stored);
+      }
     }
     setIsInitialized(true);
   }, []);
 
   const setApiKey = (key: string, remember = false) => {
     setApiKeyState(key);
-    if (remember) {
-      localStorage.setItem(STORAGE_KEY, key);
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
+    if (typeof window !== 'undefined') {
+      if (remember) {
+        localStorage.setItem(STORAGE_KEY, key);
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
     }
   };
 
   const clearApiKey = () => {
     setApiKeyState(null);
-    localStorage.removeItem(STORAGE_KEY);
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem(STORAGE_KEY);
+    }
   };
 
   const getAuthHeaders = (): Record<string, string> => {
@@ -53,11 +59,6 @@ export function KeyProvider({ children }: { children: React.ReactNode }) {
     hasKey: !!apiKey,
     getAuthHeaders,
   };
-
-  // Don't render children until we've checked localStorage
-  if (!isInitialized) {
-    return null;
-  }
 
   return <KeyContext.Provider value={value}>{children}</KeyContext.Provider>;
 }
